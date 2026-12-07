@@ -399,7 +399,44 @@
       cursor: default;
     }
 
-    .cap-card.wide { grid-column: 1 / -1; }
+    .card-art {
+      position: absolute;
+      top: clamp(24px, 3vw, 44px);
+      right: clamp(24px, 3.5vw, 52px);
+      width: clamp(88px, 10vw, 136px);
+      color: var(--stone);
+      pointer-events: none;
+      transform: rotate(-12deg);
+      transition: color 0.5s, transform 0.7s var(--ease-out);
+    }
+
+    .cap-card:hover .card-art { color: var(--pearl); transform: rotate(-8deg); }
+
+    .cap-card.wide {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(24px, 5vw, 80px);
+    }
+
+    .cap-card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-self: stretch;
+    }
+
+    .headset {
+      width: clamp(200px, 26vw, 340px);
+      flex-shrink: 0;
+      margin-right: clamp(0px, 4vw, 64px);
+      color: var(--stone);
+      transform: rotate(-14deg);
+      transition: color 0.5s, transform 0.7s var(--ease-out);
+    }
+
+    .cap-card.wide:hover .headset { color: var(--pearl); transform: rotate(-10deg); }
     .cap-card.wide .cap-card-desc { max-width: 560px; }
 
     .cap-card:hover { background: var(--charcoal); }
@@ -698,6 +735,9 @@
     @media (max-width: 900px) {
       .split { grid-template-columns: 1fr; }
       .cap-grid { grid-template-columns: 1fr; }
+      .cap-card.wide { flex-direction: column; align-items: flex-start; }
+      .headset { width: 200px; margin: 16px 0 8px 8px; }
+      .card-art { width: clamp(72px, 16vw, 120px); }
       .partner-grid { grid-template-columns: 1fr; }
       .metrics-row { grid-template-columns: repeat(2, 1fr); }
       .metric::after { display: none; }
@@ -762,7 +802,7 @@
     <div class="split-left reveal">
       <span class="label">About</span>
       <div class="statement">
-        We build the <em>eyes</em>,<br>not the <em>chassis</em>.
+        Da Vinci painted<br>what he <em>saw</em>.<br>We build systems that see the <em>whole picture</em>.
       </div>
     </div>
     <div class="split-right reveal">
@@ -794,6 +834,13 @@
 
     <div class="cap-grid">
       <div class="cap-card reveal">
+        <svg class="card-art" aria-hidden="true" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M30 54V30h24M106 30h24v24M130 106v24h-24M54 130H30v-24"/>
+          <circle cx="80" cy="80" r="20"/>
+          <circle cx="80" cy="80" r="3"/>
+          <path d="M80 50v8M80 102v8M50 80h8M102 80h8" opacity="0.5"/>
+          <rect x="30" y="13" width="44" height="10" rx="2" opacity="0.45"/>
+        </svg>
         <div class="cap-card-num">01</div>
         <div class="cap-card-title">Detection</div>
         <div class="cap-card-desc">Real-time object detection built on optimized YOLO architectures, deployed on embedded hardware with sub-12ms inference latency.</div>
@@ -801,6 +848,13 @@
       </div>
 
       <div class="cap-card reveal">
+        <svg class="card-art" aria-hidden="true" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M27 121C52 118 60 100 64 96S104 70 120 46" stroke-dasharray="2 7" opacity="0.6"/>
+          <rect x="17" y="116" width="10" height="10" rx="2" opacity="0.35"/>
+          <rect x="57" y="89" width="14" height="14" rx="2" opacity="0.55"/>
+          <path d="M100 38V26h12M128 26h12v12M140 54v12h-12M112 66h-12V54"/>
+          <circle cx="120" cy="46" r="4"/>
+        </svg>
         <div class="cap-card-num">02</div>
         <div class="cap-card-title">Tracking</div>
         <div class="cap-card-desc">Persistent multi-object tracking that holds identity from frame to frame, so a detection becomes a track an operator or autonomy stack can act on.</div>
@@ -808,6 +862,17 @@
       </div>
 
       <div class="cap-card reveal">
+        <svg class="card-art" aria-hidden="true" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="80" cy="28" r="9"/>
+          <path d="M80 37v19M36 56h88M36 56v18M80 56v18M124 56v18" opacity="0.6"/>
+          <circle cx="36" cy="83" r="8" opacity="0.5"/>
+          <circle cx="80" cy="83" r="8"/>
+          <circle cx="80" cy="83" r="2.5"/>
+          <circle cx="124" cy="83" r="8" opacity="0.5"/>
+          <path d="M80 91v15M58 106h44M58 106v12M102 106v12" opacity="0.6"/>
+          <rect x="46" y="118" width="24" height="12" rx="3"/>
+          <rect x="90" y="118" width="24" height="12" rx="3" opacity="0.5"/>
+        </svg>
         <div class="cap-card-num">03</div>
         <div class="cap-card-title">Classification</div>
         <div class="cap-card-desc">Hierarchical classification across fifty-plus categories with confidence scoring, refined continuously through active learning as new data comes in.</div>
@@ -815,6 +880,14 @@
       </div>
 
       <div class="cap-card reveal">
+        <svg class="card-art" aria-hidden="true" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M26 132C26 96 70 108 74 78S110 62 122 42"/>
+          <circle cx="26" cy="132" r="5"/>
+          <rect x="36" y="58" width="22" height="22" rx="3" opacity="0.45"/>
+          <rect x="94" y="92" width="26" height="26" rx="3" opacity="0.45"/>
+          <circle cx="126" cy="34" r="10"/>
+          <circle cx="126" cy="34" r="3"/>
+        </svg>
         <div class="cap-card-num">04</div>
         <div class="cap-card-title">Autonomous<br>Navigation</div>
         <div class="cap-card-desc">Vision-based navigation that lets uncrewed platforms understand their surroundings and find a path from camera input, packaged to drop into an existing vehicle stack.</div>
@@ -822,10 +895,22 @@
       </div>
 
       <div class="cap-card wide reveal">
-        <div class="cap-card-num">05</div>
-        <div class="cap-card-title">AR / VR</div>
-        <div class="cap-card-desc">Augmented and virtual reality operator interfaces that fuse vision outputs into three-dimensional spatial displays, giving operators real-time situational awareness of what the platform sees.</div>
-        <div class="cap-card-line"></div>
+        <div class="cap-card-body">
+          <div class="cap-card-num">05</div>
+          <div class="cap-card-title">AR / VR</div>
+          <div class="cap-card-desc">Augmented and virtual reality operator interfaces that fuse vision outputs into three-dimensional spatial displays, giving operators real-time situational awareness of what the platform sees.</div>
+          <div class="cap-card-line"></div>
+        </div>
+        <svg class="headset" aria-hidden="true" viewBox="0 0 320 210" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M64 104 C 34 62, 104 20, 188 26 C 250 31, 290 66, 258 104" opacity="0.55"/>
+          <path d="M160 84 C 158 54, 172 32, 188 26" opacity="0.55"/>
+          <rect x="56" y="84" width="208" height="96" rx="30"/>
+          <rect x="74" y="100" width="172" height="64" rx="20" opacity="0.45"/>
+          <path d="M138 180 q22 -20 44 0" />
+          <path d="M56 118 h-10 a6 6 0 0 0 -6 6 v16 a6 6 0 0 0 6 6 h10" opacity="0.8"/>
+          <path d="M264 118 h10 a6 6 0 0 1 6 6 v16 a6 6 0 0 1 -6 6 h-10" opacity="0.8"/>
+          <path d="M92 112 h44" opacity="0.3"/>
+        </svg>
       </div>
     </div>
   </section>
