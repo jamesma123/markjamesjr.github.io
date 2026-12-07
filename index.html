@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Vinci Vision Systems | Computer Vision for Defense</title>
-  <meta name="description" content="Vinci Vision Systems specializes in computer vision systems for detection, tracking, classification and autonomous navigation. Houston, Texas." />
+  <title>Vinci Vision Systems | Spatial Awareness Systems for Defense</title>
+  <meta name="description" content="Spatial awareness systems, built on computer vision and sensor data fusion: detection, tracking, classification and autonomous navigation. Houston, Texas." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -463,6 +463,16 @@
       transition: color 0.5s;
     }
 
+    .cap-card-lead {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(21px, 1.9vw, 26px);
+      color: var(--silver);
+      line-height: 1.2;
+      margin-top: -8px;
+    }
+
     .cap-card-desc {
       font-size: 18.5px;
       font-weight: 400;
@@ -569,6 +579,10 @@
       color: var(--pearl);
       line-height: 1.2;
     }
+
+    .wwd .split { padding-bottom: clamp(40px, 5vw, 64px); }
+    .partners.process { padding-top: 0; }
+    .partner-grid.four { grid-template-columns: repeat(4, 1fr); }
 
     /* ─── CONTACT ─── */
     .contact {
@@ -739,6 +753,7 @@
       .headset { width: 200px; margin: 16px 0 8px 8px; }
       .card-art { width: clamp(72px, 16vw, 120px); }
       .partner-grid { grid-template-columns: 1fr; }
+      .partner-grid.four { grid-template-columns: 1fr 1fr; }
       .metrics-row { grid-template-columns: repeat(2, 1fr); }
       .metric::after { display: none; }
       .nav-right a:not(.nav-contact) { display: none; }
@@ -753,6 +768,7 @@
       nav { height: 60px; }
       html { scroll-padding-top: 60px; }
       .hero-title { letter-spacing: 0; }
+      .partner-grid.four { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -782,11 +798,11 @@
     </div>
 
     <div class="hero-inner">
-      <div class="hero-eyebrow">Computer Vision Systems &middot; Houston, Texas</div>
-      <h1 class="hero-title">Where vision<br><em>meets the mission</em></h1>
-      <p class="hero-desc">Vinci Vision Systems specializes in computer vision for detection, tracking, classification and autonomous navigation at the tactical edge.</p>
+      <div class="hero-eyebrow">Spatial Awareness Systems &middot; Houston, Texas</div>
+      <h1 class="hero-title">Vision for the<br><em>modern battlefield</em></h1>
+      <p class="hero-desc">Computer vision systems that detect, track, classify and navigate in real time, on the platform, at the tactical edge.</p>
       <a href="#technology" class="hero-cta">
-        Our technology
+        See our technology
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
       </a>
     </div>
@@ -802,13 +818,14 @@
     <div class="split-left reveal">
       <span class="label">About</span>
       <div class="statement">
-        Da Vinci painted<br>what he <em>saw</em>.<br>We build systems that see the <em>whole picture</em>.
+        We build <em>spatial awareness systems</em> that paint the <em>full picture</em> of the battlefield.
       </div>
     </div>
     <div class="split-right reveal">
       <div class="rule"></div>
-      <p class="body-text">Uncrewed systems are only as capable as what they can see. Vinci Vision Systems is a Houston-based defense technology company that does one thing: computer vision. We specialize in vision systems for detection, tracking, classification and autonomous navigation, running on the platform itself without depending on a link back to the cloud, with AR and VR interfaces that put those outputs in front of the operator.</p>
-      <p class="body-text">We supply vision as a subsystem. Platform builders, integrators and program offices bring the vehicle and the mission; we bring the models, the training pipeline and the edge software that turn camera input into decisions.</p>
+      <p class="body-text">Vinci Vision Systems is named for Leonardo da Vinci, who understood the world by looking at it closely. We hold machines to the same standard. We are a Houston-based defense technology company with one focus: spatial awareness systems, built on computer vision and sensor data fusion.</p>
+      <p class="body-text">Our systems detect, track and classify what is in front of a platform and help it find its way, all running on board with no link back to the cloud. AR and VR interfaces put that picture in front of the operator for real-time situational awareness.</p>
+      <p class="body-text">We supply vision as a subsystem. You bring the vehicle and the mission; we bring the models, the training pipeline and the edge software that turn camera input into decisions.</p>
       <ul class="tech-index" aria-label="Technology areas">
         <li>Object detection</li>
         <li>Multi-object tracking</li>
@@ -827,7 +844,7 @@
     <div class="cap-header reveal">
       <div>
         <div class="label">Our technology</div>
-        <div class="cap-heading">Core Systems</div>
+        <div class="cap-heading">From pixels to picture</div>
       </div>
       <div class="cap-count">05 Disciplines</div>
     </div>
@@ -843,7 +860,8 @@
         </svg>
         <div class="cap-card-num">01</div>
         <div class="cap-card-title">Detection</div>
-        <div class="cap-card-desc">Real-time object detection built on optimized YOLO architectures, deployed on embedded hardware with sub-12ms inference latency.</div>
+        <div class="cap-card-lead">Find it.</div>
+        <div class="cap-card-desc">Real-time object detection on embedded hardware, with sub-12ms inference latency.</div>
         <div class="cap-card-line"></div>
       </div>
 
@@ -857,7 +875,8 @@
         </svg>
         <div class="cap-card-num">02</div>
         <div class="cap-card-title">Tracking</div>
-        <div class="cap-card-desc">Persistent multi-object tracking that holds identity from frame to frame, so a detection becomes a track an operator or autonomy stack can act on.</div>
+        <div class="cap-card-lead">Follow it.</div>
+        <div class="cap-card-desc">Persistent multi-object tracking that holds identity from frame to frame, turning a detection into a track you can act on.</div>
         <div class="cap-card-line"></div>
       </div>
 
@@ -875,7 +894,8 @@
         </svg>
         <div class="cap-card-num">03</div>
         <div class="cap-card-title">Classification</div>
-        <div class="cap-card-desc">Hierarchical classification across fifty-plus categories with confidence scoring, refined continuously through active learning as new data comes in.</div>
+        <div class="cap-card-lead">Know what it is.</div>
+        <div class="cap-card-desc">Hierarchical classification across fifty-plus categories, each call scored for confidence and refined as new data comes in.</div>
         <div class="cap-card-line"></div>
       </div>
 
@@ -890,7 +910,8 @@
         </svg>
         <div class="cap-card-num">04</div>
         <div class="cap-card-title">Autonomous<br>Navigation</div>
-        <div class="cap-card-desc">Vision-based navigation that lets uncrewed platforms understand their surroundings and find a path from camera input, packaged to drop into an existing vehicle stack.</div>
+        <div class="cap-card-lead">Move through it.</div>
+        <div class="cap-card-desc">Vision-based navigation that lets uncrewed platforms read their surroundings and find a path from camera input, built to drop into an existing vehicle stack.</div>
         <div class="cap-card-line"></div>
       </div>
 
@@ -898,7 +919,8 @@
         <div class="cap-card-body">
           <div class="cap-card-num">05</div>
           <div class="cap-card-title">AR / VR</div>
-          <div class="cap-card-desc">Augmented and virtual reality operator interfaces that fuse vision outputs into three-dimensional spatial displays, giving operators real-time situational awareness of what the platform sees.</div>
+          <div class="cap-card-lead">Show the operator.</div>
+          <div class="cap-card-desc">Augmented and virtual reality interfaces that place vision outputs in a three-dimensional display, so the operator sees what the platform sees as it happens.</div>
           <div class="cap-card-line"></div>
         </div>
         <svg class="headset" aria-hidden="true" viewBox="0 0 320 210" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -926,8 +948,33 @@
       </div>
       <div class="split-right reveal">
         <div class="rule"></div>
-        <p class="body-text">We engineer real-time vision architectures for demanding environments. Our models detect, classify and track across aerial, ground and maritime domains, and they are built from the start to run on size, weight and power constrained hardware.</p>
-        <p class="body-text">Every system moves through the same loop: generate synthetic training data in simulation, train, deploy to the edge, then refine as new data comes in. The result is a vision stack that keeps improving after it ships.</p>
+        <p class="body-text">We turn what cameras and field sensors collect into one picture that a platform or an operator can act on. Our systems work across aerial, ground and maritime domains, and they are built from the start for hardware with tight limits on size, weight and power.</p>
+        <p class="body-text">Each system is trained on synthetic data generated in simulation, deployed on board, and refined as new data comes in. In operation, it works in four steps.</p>
+      </div>
+    </section>
+
+    <section class="partners process" aria-label="How it works">
+      <div class="partner-grid four">
+        <div class="partner reveal">
+          <div class="cap-card-num">01</div>
+          <div class="partner-title">Sense</div>
+          <p class="body-text">Take in video from cameras alongside data from sensors in the field.</p>
+        </div>
+        <div class="partner reveal">
+          <div class="cap-card-num">02</div>
+          <div class="partner-title">Fuse</div>
+          <p class="body-text">Combine those inputs into a single, consistent view of the scene.</p>
+        </div>
+        <div class="partner reveal">
+          <div class="cap-card-num">03</div>
+          <div class="partner-title">Understand</div>
+          <p class="body-text">Detect, track and classify what is there, and where it is.</p>
+        </div>
+        <div class="partner reveal">
+          <div class="cap-card-num">04</div>
+          <div class="partner-title">Act</div>
+          <p class="body-text">Guide the platform&rsquo;s navigation and show the operator the picture in AR or VR.</p>
+        </div>
       </div>
     </section>
   </div>
@@ -946,26 +993,26 @@
       <div class="partner reveal">
         <div class="cap-card-num">A</div>
         <div class="partner-title">Defense primes</div>
-        <p class="body-text">A focused computer vision subsystem to integrate into larger platforms and programs.</p>
+        <p class="body-text">A focused vision subsystem, ready to integrate into larger platforms and programs.</p>
       </div>
       <div class="partner reveal">
         <div class="cap-card-num">B</div>
         <div class="partner-title">Mid-tier contractors &amp; integrators</div>
-        <p class="body-text">Detection, tracking, classification and navigation for teams building vehicles, payloads and mission systems.</p>
+        <p class="body-text">Vision capability for teams building vehicles, payloads and mission systems.</p>
       </div>
       <div class="partner reveal">
         <div class="cap-card-num">C</div>
         <div class="partner-title">Government programs</div>
-        <p class="body-text">Direct engagement with program offices and innovation units on prototypes and demonstrations.</p>
+        <p class="body-text">Direct work with program offices and innovation units on prototypes and demonstrations.</p>
       </div>
     </div>
   </section>
 
   <!-- ─── CONTACT ─── -->
   <section class="contact" id="contact">
-    <span class="label reveal">Your gateway to us</span>
+    <span class="label reveal">Contact</span>
     <div class="cta-title reveal">Get in <em>touch</em></div>
-    <div class="cta-sub reveal">Tell us about your platform or program and we will get back to you.</div>
+    <div class="cta-sub reveal">Tell us what your platform needs to see.</div>
 
     <div class="contact-grid reveal">
       <div class="contact-item">
